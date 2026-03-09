@@ -1,0 +1,12 @@
+﻿__pycache__/
+*.py[cod]
+
+venv/
+venv_compat/
+
+output/
+.qoder/
+
+*.mp4
+runs/
+runs2/
