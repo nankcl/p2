@@ -1,4 +1,4 @@
-﻿import os
+import os
 
 # ============================================================
 # Paths
@@ -98,6 +98,14 @@ PLATE_LOG_VERBOSE = False
 # Plate OCR / default numbering
 # ============================================================
 ENABLE_PLATE_OCR = True
+PLATE_OCR_ENGINE = "qwen_vl"  # "paddle" or "qwen_vl"
+
+# Qwen VL API configuration
+QWEN_VL_BASE_URL = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+QWEN_VL_MODEL = "qwen-vl-plus"
+QWEN_VL_TIMEOUT = 30
+QWEN_VL_MAX_RETRIES = 3
+
 PLATE_OCR_INTERVAL = 5
 PLATE_OCR_INTERVAL_LOCKED = 20
 PLATE_OCR_MIN_SCORE = 0.28

@@ -1,4 +1,4 @@
-﻿import os
+import os
 import sys
 import csv
 import argparse
@@ -14,7 +14,7 @@ import config
 from detector import YOLODetector
 from tracker import TruckTracker
 from state_manager import StateManager
-from plate_ocr import PaddlePlateOCR
+from plate_ocr import create_plate_ocr
 from utils import load_roi, draw_debug_frame, format_timestamp, setup_logging
 
 logger = logging.getLogger(__name__)
@@ -107,8 +107,6 @@ def run_analysis():
     roi_polygon = load_roi(args.roi)
     if roi_polygon is not None:
         logger.info(f"ROI loaded with {len(roi_polygon)} points")
-    else:
-        logger.warning("ROI not loaded, full frame will be used")
 
     if not os.path.exists(args.video):
         logger.error(f"Video file not found: {args.video}")
@@ -140,7 +138,7 @@ def run_analysis():
     state_mgr = StateManager(roi_polygon=roi_polygon, fps=fps)
 
     logger.info("Initializing plate OCR...")
-    plate_ocr = PaddlePlateOCR(enabled=config.ENABLE_PLATE_OCR)
+    plate_ocr = create_plate_ocr(enabled=config.ENABLE_PLATE_OCR)
     if not plate_ocr.is_ready():
         logger.warning(f"Plate OCR disabled or failed to initialize: {plate_ocr.init_error}")
 

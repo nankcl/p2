@@ -1,11 +1,14 @@
-﻿import os
+import os
 import re
-from typing import Dict, List, Tuple
+import logging
+from typing import Dict, List, Tuple, Optional
 
 import cv2
 import numpy as np
 
 import config
+
+logger = logging.getLogger(__name__)
 
 
 class PaddlePlateOCR:
@@ -239,5 +242,33 @@ class PaddlePlateOCR:
         if not cands:
             return "", 0.0
         return cands[0]
+
+
+def create_plate_ocr(enabled: bool = True):
+    """
+    根据配置创建车牌 OCR 实例。
+    
+    参数:
+        enabled: 是否启用 OCR
+        
+    返回:
+        OCR 实例 (PaddlePlateOCR 或 QwenVLOCR)
+    """
+    engine = getattr(config, "PLATE_OCR_ENGINE", "paddle").lower()
+    
+    if engine == "qwen_vl":
+        try:
+            from qwen_vl_ocr import QwenVLOCR
+            ocr = QwenVLOCR(enabled=enabled)
+            if ocr.is_ready():
+                logger.info("使用 Qwen VL OCR 引擎")
+                return ocr
+            else:
+                logger.warning(f"Qwen VL OCR 初始化失败: {ocr.init_error}, 尝试降级到 PaddleOCR")
+        except ImportError as exc:
+            logger.warning(f"Qwen VL OCR 模块导入失败: {exc}, 尝试降级到 PaddleOCR")
+    
+    logger.info("使用 PaddleOCR 引擎")
+    return PaddlePlateOCR(enabled=enabled)
 
 
