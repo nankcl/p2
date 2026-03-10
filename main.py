@@ -8,6 +8,7 @@ import time
 import cv2
 
 os.environ["KMP_DUPLICATE_LIB_OK"] = "TRUE"
+os.environ.setdefault("YOLO_CONFIG_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), ".ultralytics"))
 
 import config
 from detector import YOLODetector
@@ -252,6 +253,8 @@ def run_analysis():
 
 if __name__ == "__main__":
     run_analysis()
+
+
 
 
 
